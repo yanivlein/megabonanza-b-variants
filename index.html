@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
 <title>MegaBonanza | B navigation comparison</title>
+<script>
+(function(){
+ var special=function(h){return /^#B1-(only|mobile)$/i.test(h)}, first=location.hash;
+ addEventListener('hashchange',function(){if(special(location.hash)||special(first))location.reload()});
+ if(!/^#B1-mobile$/i.test(first))return;
+ window.stop();
+ document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MegaBonanza | Mobile concepts</title><style>html,body{margin:0;height:100%;background:#0d0c11;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}</style></head><body><iframe src="mobile.html" title="MegaBonanza mobile concepts"></iframe></body>';
+})();
+</script>
 <link rel="icon" href="data:,">
 <style>
 /*
