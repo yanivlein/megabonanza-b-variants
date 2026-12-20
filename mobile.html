@@ -1206,9 +1206,9 @@ function sizeStage(){
  const props={'--w':workingWidth+'px','--h':height+'px','--frame-w':Math.round(workingWidth*scale)+'px','--frame-h':Math.round(height*scale)+'px','--scale':scale,'--space':gap+'px','--caption':caption+'px'};
  for(const [k,v] of Object.entries(props))stage.style.setProperty(k,v);
 }
-const ONLY=/^#B1-only$/i.test(location.hash);
+const ONLY=((location.hash.match(/^#(B[12])-only$/i)||[])[1]||'').toUpperCase();
 function showView(key,remember=true){
- if(!tabsOrder.includes(key)||(ONLY&&key!=='B1'))return;
+ if(!tabsOrder.includes(key)||(ONLY&&key!==ONLY))return;
  if(ONLY)remember=false;
  const prev=activeApps();
  const anchor=prev.find(a=>a.id===focused&&a.id!=='O')||prev.find(a=>a.id!=='O');
@@ -1289,7 +1289,7 @@ if(window.visualViewport){
  visualViewport.addEventListener('resize',fitKeyboard);fitKeyboard();
 }
 const route=location.hash.slice(1);
-const start=ONLY?'B1':tabsOrder.includes(route)?route:canCompare()?'all':'B1';
+const start=ONLY?ONLY:tabsOrder.includes(route)?route:canCompare()?'all':'B1';
 if(ONLY){document.body.classList.add('no-tools','only-mode');document.title='MegaBonanza';}
 intended=start;
 showView(start,false);

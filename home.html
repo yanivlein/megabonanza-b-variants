@@ -47,6 +47,9 @@ section{margin-top:40px}
 h2{font:700 21px/1.2 var(--head);letter-spacing:-.02em;margin:0}
 .sec-head p{margin:0 0 0 auto;color:var(--faint);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 58%;border-bottom:0;border-right:1px solid var(--line)}
+.card.wide .body{padding:28px 30px}
 
 /* ---------- cards ---------- */
 .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -99,6 +102,9 @@ footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display
 
 @media (max-width:900px){
   .grid,.tips{grid-template-columns:1fr}
+  .card.wide{flex-direction:column}
+  .card.wide .thumb{flex:none;border-right:0;border-bottom:1px solid var(--line)}
+  .card.wide .body{padding:20px 22px 22px}
   .wrap{padding:36px 18px 48px}
   .sec-head p{display:none}
   .stats{flex:1 1 100%;flex-wrap:nowrap}
@@ -123,9 +129,9 @@ footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display
       <p class="lede">Every page we've published, in one place. Comparison views let you switch between layouts. Clean pages show a single design the way a visitor would see it.</p>
     </div>
     <div class="stats" aria-label="Summary">
-      <div class="stat"><b>4</b><span>Pages</span></div>
-      <div class="stat"><b>2</b><span>Desktop · Mobile</span></div>
-      <div class="stat"><b>B1</b><span>Focus design</span></div>
+      <div class="stat"><b>5</b><span>Pages</span></div>
+      <div class="stat"><b>2</b><span>Comparisons</span></div>
+      <div class="stat"><b>3</b><span>Clean pages</span></div>
     </div>
   </header>
 
@@ -190,7 +196,7 @@ footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display
     </div>
     <div class="grid">
 
-      <article class="card">
+      <article class="card wide">
         <div class="thumb">
           <span class="badge compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Comparison</span>
           <img src="shots/mobile-compare.jpg" alt="Three mobile designs side by side in phone frames" loading="lazy">
@@ -220,6 +226,23 @@ footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display
           <div class="foot">
             <div class="url"><code>…/b-variants/<b>#B1-mobile-b1-only</b></code><button class="icon-btn copy" data-hash="#B1-mobile-b1-only" aria-label="Copy link" title="Copy link"></button><a class="icon-btn newtab" href="./#B1-mobile-b1-only" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab"></a></div>
             <a class="open" href="./#B1-mobile-b1-only" target="_top">Open</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb phone">
+          <span class="badge clean"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Clean page</span>
+          <img src="shots/mobile-b2.jpg" alt="B2 mobile design with a bottom navigation bar in a single phone frame" loading="lazy">
+          <a class="thumb-link" href="./#B1-mobile-b2-only" target="_top" aria-label="Open the B2 mobile page"></a>
+        </div>
+        <div class="body">
+          <h3>B2 Bottom Nav, mobile only</h3>
+          <p class="desc">The B2 mobile design on its own, with navigation in a tab bar at the bottom of the screen. On a phone it fills the whole screen like the live site.</p>
+          <div class="chips"><span class="chip static">Best on a phone</span><span class="chip static">Bottom tab bar</span><span class="chip static">Centered hero</span></div>
+          <div class="foot">
+            <div class="url"><code>…/b-variants/<b>#B1-mobile-b2-only</b></code><button class="icon-btn copy" data-hash="#B1-mobile-b2-only" aria-label="Copy link" title="Copy link"></button><a class="icon-btn newtab" href="./#B1-mobile-b2-only" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab"></a></div>
+            <a class="open" href="./#B1-mobile-b2-only" target="_top">Open</a>
           </div>
         </div>
       </article>
