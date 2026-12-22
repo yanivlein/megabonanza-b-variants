@@ -1627,7 +1627,7 @@ function currentPoint(){
  return {a,spot:atPoint(a)};
 }
 let savedAnchor=null;
-const ONLY=((location.hash.match(/^#(B[12][AF])-only$/i)||[])[1]||'').toUpperCase();
+const ONLY=((location.hash.match(/^#(B[12][AF]?)-only$/i)||[])[1]||'').toUpperCase();
 function showView(key,remember=true,previous=currentPoint()){
  if(!tabsOrder.includes(key)||(ONLY&&key!==ONLY))return;
  if(ONLY)remember=false;
