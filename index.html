@@ -8,12 +8,12 @@
 <title>MegaBonanza | B navigation comparison</title>
 <script>
 (function(){
- var special=function(h){return h===''||h==='#'||/^#B1-(only|mobile|mobile-b[12]-only)$/i.test(h)}, first=location.hash;
+ var special=function(h){return h===''||h==='#'||/^#B1-(only|mobile|mobile-b[12](-[af]2)?-only)$/i.test(h)}, first=location.hash;
  addEventListener('hashchange',function(){if(special(location.hash)||special(first))location.reload()});
  var home=first===''||first==='#';
- if(!home&&!/^#B1-mobile(-b[12]-only)?$/i.test(first))return;
- var solo=((first.match(/-(b[12])-only$/i)||[])[1]||'').toUpperCase();
- var src=home?'home.html':'mobile.html'+(solo?'#'+solo+'-only':''), name=home?'MegaBonanza · Design review':solo?'MegaBonanza':'MegaBonanza | Mobile concepts';
+ if(!home&&!/^#B1-mobile(-b[12](-[af]2)?-only)?$/i.test(first))return;
+ var pick=first.match(/-(b[12])(?:-([af])2)?-only$/i), solo=pick?(pick[1]+(pick[2]||'')).toUpperCase():'';
+ var src=home?'home.html':(pick&&pick[2]?'mobile-af.html':'mobile.html')+(solo?'#'+solo+'-only':''), name=home?'MegaBonanza · Design review':solo?'MegaBonanza':'MegaBonanza | Mobile concepts';
  window.stop();
  document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+name+'</title><style>html,body{margin:0;height:100%;background:#0d0c11;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}</style></head><body><iframe src="'+src+'" title="'+name+'" allow="clipboard-write"></iframe></body>';
 })();
